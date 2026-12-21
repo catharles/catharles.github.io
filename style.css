@@ -6,23 +6,36 @@
    --------------------------------------------------------------------- */
 
 :root {
-  --color-bg: #f8f8f6;           /* page background */
-  --color-ink: #191718;          /* headings */
-  --color-muted: #666563;        /* body text */
-  --color-accent: #246da8;       /* links, primary buttons, italic heading words */
-  --color-accent-dark: #1b5688;  /* hover state of the primary button */
-  --color-pill: #e8f1f8;         /* active nav item, "Back to top", menu button */
-  --color-line: #d0cfce;         /* thin borders */
+  /* Tells the browser both schemes are supported. light-dark() only works
+     when this is set, and the browser then follows the user's
+     prefers-color-scheme setting automatically. It also darkens built-in
+     UI such as scrollbars. */
+  color-scheme: light dark;
 
-  --color-band-blue: #e8eef8;    /* About band and contact box */
-  --color-band-lilac: #e9e2f7;   /* Competencies/Skills band */
+  /* light-dark(value for light theme, value for dark theme).
+     Contrast (WCAG): the light values are as before. In dark mode:
+       ink    on all surfaces  12.4:1 – 16.5:1
+       muted  on all surfaces   6.1:1 –  8.6:1   (lowest: pill 6.1:1)
+       accent text on bg 8.4:1, blue band 7.3:1, pill 5.9:1
+              (also meets 3:1 for the focus outline)
+       on-accent text on the accent button 8.5:1, on hover 11.1:1   */
+  --color-bg:          light-dark(#f8f8f6, #151517);   /* page background */
+  --color-ink:         light-dark(#191718, #f4f3f1);   /* headings */
+  --color-muted:       light-dark(#666563, #b4b2af);   /* body text */
+  --color-accent:      light-dark(#246da8, #7db6e6);   /* links, primary buttons, italic words */
+  --color-accent-dark: light-dark(#1b5688, #a3cff1);   /* hover on the primary button */
+  --color-on-accent:   light-dark(#ffffff, #10151b);   /* text on the primary button */
+  --color-pill:        light-dark(#e8f1f8, #223348);   /* active nav item, "Back to top", menu button */
+  --color-line:        light-dark(#d0cfce, #4a4a4f);   /* thin borders */
 
-  --color-card-sky: #ddf1fa;
-  --color-card-lilac: #e9e2f7;
-  --color-card-peach: #f5e2d8;
-  --color-card-mint: #ddece5;
-  --color-card-sand: #f8efc9;
+  --color-band-blue:   light-dark(#e8eef8, #1c2331);   /* About band and contact box */
+  --color-band-lilac:  light-dark(#e9e2f7, #231f33);   /* Competencies/Skills band */
 
+  --color-card-sky:    light-dark(#ddf1fa, #1a2935);
+  --color-card-lilac:  light-dark(#e9e2f7, #262036);
+  --color-card-peach:  light-dark(#f5e2d8, #33262a);
+  --color-card-mint:   light-dark(#ddece5, #1c2d27);
+  --color-card-sand:   light-dark(#f8efc9, #322d1b);
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Instrument Sans", system-ui, sans-serif;
 
@@ -120,7 +133,7 @@ p { margin: 0; }
 
 .btn-primary {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);   
 }
 
 .btn-secondary {
@@ -622,5 +635,19 @@ img.hero-photo {
     flex-direction: row;
     align-items: center;
     gap: 1.5rem;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   DARK THEME – parts that light-dark() cannot handle (it only accepts
+   colours). A media query reads the same user setting.
+   --------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  /* Photos and screenshots are slightly dimmed so bright images do not
+     glare against the dark cards. */
+  .card-media img,
+  img.hero-photo {
+    filter: brightness(.92);
   }
 }
