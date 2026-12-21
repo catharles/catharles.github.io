@@ -1,4 +1,5 @@
-/* DRAFT 1 – first mobile layout.
+/* DRAFT 2 – draft 1 plus ONE breakpoint (40rem, see bottom of file).
+   DRAFT 1 Notes:
    Mobile-first (Week 3): only the phone layout exists, there are no media queries yet. 
    Draft palette: plain greys + one blue. 
    Fonts: system fonts.
@@ -117,4 +118,45 @@ a { color: var(--color-accent); }
 .footer-links { 
   display: flex; 
   flex-direction: column; gap: .5rem; 
+}
+
+/* ONE breakpoint (Week 2): 40rem = 640px.
+   Found by widening the window until the single column looked stretched:
+   two cards need about 17rem each. min-width = mobile-first (Week 3): the
+   phone styles above stay untouched, this block only adds to them. */
+@media (min-width: 40rem) {
+  .site-header { 
+    display: flex; 
+    justify-content: 
+    space-between; align-items: center;    /* Week 4 */
+  }
+  .site-nav { 
+    margin-top: 0; 
+  }
+
+  .hero .container { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 3rem; 
+  }
+
+  .work-grid { 
+    grid-template-columns: repeat(2, 1fr); /* Week 5 */
+  }
+
+  .skills-row { display: grid; 
+    grid-template-columns: 1fr 2fr; 
+    gap: 1rem; 
+  }
+
+  .footer-inner { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+  }
+  .footer-links { 
+    flex-direction: row; 
+    gap: 1.5rem; 
+  }
 }
