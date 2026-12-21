@@ -347,7 +347,7 @@ p { margin: 0; }
   width: fit-content;
   max-width: 100%;
 }
-.hero-actions .btn-secondary {
+.hero-actions .btn {
   flex: 1 1 auto;
 }
 
