@@ -7,7 +7,15 @@
 
   <title>Ekaterina Ryumina – Brand / UX Designer</title>
   <meta name="description" content="Portfolio of Ekaterina Ryumina, Brand / UX designer.">
-
+  
+  <!-- Web fonts cost a network request. preconnect starts the connection early; display=swap in the URL makes 
+  the browser show text in the fallback font first and swap when the font arrives (font-display: swap), so text is never invisible.
+  Only the weights and styles that are really used are requested. -->
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,6 +34,7 @@
 
   <main>
 
+ <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <div class="container hero-inner">
 
@@ -44,6 +53,7 @@
       </div>
     </section>
 
+<!-- ============ ABOUT ============ -->
     <section class="about" id="about">
       <div class="container">
         <h2>About</h2>
@@ -52,12 +62,13 @@
       </div>
     </section>
 
+ <!-- ============ SELECTED WORK ============ -->
     <section class="work" id="work">
       <div class="container">
 
         <div class="section-head">
           <h2>Selected work</h2>
-          <a class="text-link" href="#work">View all work</a>
+          <a>Case Studies</a>
         </div>
 
         <ul class="work-grid">
@@ -106,6 +117,7 @@
       </div>
     </section>
 
+<!-- ============ COMPETENCIES & SKILLS ============ -->    
     <section class="skills" id="competencies">
       <div class="container">
 
@@ -131,9 +143,10 @@
       </div>
     </section>
 
+<!-- ============ CONTACT ============ -->    
     <section class="contact" id="contact">
       <div class="contact-box">
-        <h2>Contact Form</h2>
+        <h2>Contact Me</h2>
         <ul class="plain-list">
           <li><a class="contact-link" href="mailto:katerina.eule@gmail.com">katerina.eule@gmail.com</a></li>
           <li><a class="contact-link" href="https://t.me/k_arles">Telegram @k_arles</a></li>
@@ -143,6 +156,7 @@
 
   </main>
 
+<!-- ============ FOOTER ============ -->  
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
