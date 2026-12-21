@@ -615,6 +615,14 @@ img.hero-photo {
   background: var(--color-pill);
 }
 
+@media (pointer: fine) {
+  .footer-links a { min-height: 2rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover { text-decoration: underline; }
+}
+
 /* Breakpoint 40rem: the two links go in one row. */
 @media (min-width: 40rem) {
   .footer-links {
