@@ -177,7 +177,7 @@ p { margin: 0; }
   font-size: var(--text-logo);
   line-height: 1.1;
   letter-spacing: -.02em;
-  color: var(--color-ink);
+  color: var(--color-accent);
   text-decoration: none;
 }
 /* --- Phone: a "Menu" button (summary) that opens a panel (nav) --- */
