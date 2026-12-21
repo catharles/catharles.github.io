@@ -225,9 +225,29 @@ img.hero-photo {
   object-fit: cover;
 }
 
-/* Sections */
-.hero, .about, .work, .skills { padding-block: 3.5rem; }
-.about, .skills { background: var(--color-surface); }
+/* ABOUT */
+
+.about {
+  padding-block: var(--space-section);
+  background: var(--color-band-blue);
+}
+
+.about h2 {
+  margin-block-end: var(--space-heading);
+}
+
+.about p {
+  font-size: var(--text-lead);
+}
+.about p + p {
+  margin-block-start: .8em;
+}
+
+/* SELECTED WORK */
+
+/* Sections */ 
+.work, .skills { padding-block: 3.5rem; }
+.skills { background: var(--color-surface); }
 
 
 .btn { 
