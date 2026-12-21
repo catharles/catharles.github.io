@@ -1,16 +1,40 @@
-/* DRAFT 2 – draft 1 plus ONE breakpoint (40rem, see bottom of file).
-   DRAFT 1 Notes:
-   Mobile-first (Week 3): only the phone layout exists, there are no media queries yet. 
-   Draft palette: plain greys + one blue. 
-   Fonts: system fonts.
-   Images are flat grey boxes. Everything is one column. */
+/* DRAFT 3 */
 
 :root {
-  --color-bg: #fafafa;
-  --color-text: #444;
-  --color-accent: #1d62a0;
-  --color-surface: #e6e6e6;     /* every card and band, for now */
-  --color-placeholder: #bbb;
+  --color-bg: #f8f8f6;           /* page background */
+  --color-ink: #191718;          /* headings */
+  --color-muted: #666563;        /* body text */
+  --color-accent: #246da8;       /* links, primary buttons, italic heading words */
+  --color-accent-dark: #1b5688;  /* hover state of the primary button */
+  --color-pill: #e8f1f8;         /* active nav item, "Back to top", menu button */
+  --color-line: #d0cfce;         /* thin borders */
+
+  --color-band-blue: #e8eef8;    /* About band and contact box */
+  --color-band-lilac: #e9e2f7;   /* Competencies/Skills band */
+
+  --color-card-sky: #ddf1fa;
+  --color-card-lilac: #e9e2f7;
+  --color-card-peach: #f5e2d8;
+  --color-card-mint: #ddece5;
+  --color-card-sand: #f8efc9;
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+
+  --text-small: .875rem;                                   /* 14px: nav, buttons, meta */
+  --text-body: clamp(1rem, .9375rem + .2vw, 1.125rem);     /* 16px -> 18px */
+  --text-lead: clamp(1.25rem, 1.19rem + .26vw, 1.4375rem); /* 20px -> 23px, About text */
+  --text-card-title: clamp(1.875rem, 1.8rem + .6vw, 2.375rem); /* 30px -> 38px */
+  --text-h2: clamp(2.125rem, 1.85rem + 1.2vw, 3rem);       /* 34px -> 48px */
+  --text-h1: clamp(4rem, 3.4rem + 1.5vw, 4.5rem);          /* 64px -> 72px */
+  --text-logo: clamp(1.5rem, 1.3rem + .95vw, 2.25rem);     /* 24px -> 36px */
+
+  --space-page: clamp(1.125rem, .575rem + 2.44vw, 2.5rem);   /* side margin: 18px -> 40px */
+  --space-section: clamp(3.5rem, 3rem + 2.1vw, 5rem);        /* band padding: 56px -> 80px */
+  --space-heading: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);     /* gap under a section heading */
+  --space-box: clamp(1.5rem, 6vw, 3rem);                     /* inner side padding of contact box */
+
+  --content-width: 75rem;        /* maximum content width: 1200px */
 }
 
 *, *::before, *::after { box-sizing: border-box; }   /* Week 1 */
@@ -18,32 +42,109 @@
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-text);
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;              /* rem, not px (Week 7) */
-  line-height: 1.5;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-body); /* Unitless line-height is inherited as a multiplier (Week 7, section 8). */
+  line-height: 1.55;
 }
 
-h1, h2, h3 { margin: 0 0 .75rem; font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
-h1 { font-size: 3.5rem; }
-h2 { font-size: 2.125rem; }
-h3 { font-size: 1.875rem; }
-p { margin: 0 0 1rem; }
-ul { margin: 0; padding: 0; list-style: none; }
-a { color: var(--color-accent); }
-
-/* Week 6: fluid container, never wider than 75rem */
-.container { width: min(100% - 2.25rem, 75rem); margin-inline: auto; }
-
-/* Header: flex column for now (Week 4) */
-.site-header { 
-  padding: 1.25rem 1.25rem .5rem; 
+h1, h2, h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.03em;
 }
-.logo { 
-  font-family: Georgia, serif; 
-  font-size: 1.5rem; 
-  text-decoration: none; 
-  color: inherit; 
+
+h2 { font-size: var(--text-h2); }
+
+/* text-wrap: balance evens out line lengths of short headings (Week 7,
+   section 9). It is a progressive enhancement: ignored if unsupported. */
+h2, h3 { text-wrap: balance; }
+
+p { margin: 0; }
+
+/* Lists used as plain stacks of text (Competencies, contact links). */
+.plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Week 6, section 4: a fluid container with no media query.
+   min(100% - 2×margin, 75rem) = "the window minus the side margins, but never
+   wider than 75rem". Below 75rem + margins it follows the window; above it
+   the extra width becomes equal margins on both sides.                    */
+.container {
+  width: min(100% - 2 * var(--space-page), var(--content-width));
+  margin-inline: auto;
+}
+
+/* BUTTONS AND LINKS */
+
+.btn {
+  display: inline-flex;            /* Week 4: centres text + arrow in a row */
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;             /* 44px */
+  padding: .5rem 1.25rem;
+  border-radius: 999px;            /* pill shape */
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+/* Text link in the accent colour. */
+.text-link,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;             /* 44px target, even for a text link */
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+@media (pointer: fine) {
+  .btn {
+    min-height: 2.25rem;           /* 36px: matches the design on desktop */
+    padding-inline: 1.1rem;
+  }
+}
+    
+/* HEADER AND NAVIGATION  */
+/* Week 4, section 6: the header is a flex row. The logo sits on the left and
+   the menu is pushed to the right by justify-content: space-between. */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: var(--text-logo);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--color-ink);
+  text-decoration: none;
 }
 .site-nav { 
   display: flex; 
@@ -52,15 +153,82 @@ a { color: var(--color-accent); }
   margin-top: .5rem; 
 }
 
+/* HERO */
+
+.hero {
+  padding-block: 3.5rem 4rem;
+}
+
+.hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem 3rem;
+}
+
+.hero-text {
+  flex: 1 1 20rem;
+}
+
+.eyebrow {
+  margin-block-end: .75rem;
+}
+
+.hero h1 {
+  margin-block-end: 1.25rem;
+  font-size: var(--text-h1);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.hero h1 em {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
+/* Week 7: a maximum line length. 36rem keeps the two sentences on
+   two lines on desktop; on a phone the text simply uses less space. */
+.hero-lead {
+  max-inline-size: 36rem;
+  margin-block-end: 1.5rem;
+}
+
+/* Two buttons in a wrapping flex row. width: fit-content makes the row only
+   as wide as its buttons when they fit on one line; when they do not fit
+   (phone) the row takes the full width, and the secondary button grows
+   (flex: 1 1 auto) to fill the second line, as in the design.             */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  width: fit-content;
+  max-width: 100%;
+}
+.hero-actions .btn-secondary {
+  flex: 1 1 auto;
+}
+
+/* Portrait.
+   Week 8, section 6: aspect-ratio: 1 keeps the box square (height = width),
+   and border-radius: 50% turns the square into a circle. The flex-basis
+   (18.75rem = 300px) may shrink, so on a very small phone the circle never
+   becomes wider than the container. */
+.hero-photo {
+  flex: 0 1 18.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* (Week 8, section 5: object-fit: cover crops instead of
+   stretching). */
+img.hero-photo {
+  object-fit: cover;
+}
+
 /* Sections */
 .hero, .about, .work, .skills { padding-block: 3.5rem; }
 .about, .skills { background: var(--color-surface); }
-.hero-photo { 
-  width: min(100%, 18.75rem); 
-  aspect-ratio: 1; 
-  border-radius: 50%; 
-  background: var(--color-placeholder); /* Week 8 */
-}  
+
 
 .btn { 
   display: inline-block; 
