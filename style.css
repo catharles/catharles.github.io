@@ -1,4 +1,9 @@
-/* DRAFT 3 */
+/* ---------------------------------------------------------------------
+   1. DESIGN TOKENS
+   Every colour, font, size and space is stored once in a custom property
+   on :root and reused with var(). To rebrand or add a dark theme only
+   these values have to change, not the components.
+   --------------------------------------------------------------------- */
 
 :root {
   --color-bg: #f8f8f6;           /* page background */
@@ -36,9 +41,16 @@
 
   --content-width: 75rem;        /* maximum content width: 1200px */
 }
-
+/* ---------------------------------------------------------------------
+   2. BASE / RESET
+   --------------------------------------------------------------------- */
+/* border-box: width includes padding and border, so "width: 100%" plus padding never causes horizontal overflow. */
 *, *::before, *::after { box-sizing: border-box; }   /* Week 1 */
 
+/* Never set a pixel size on html: 100% keeps the user's font setting */
+html {
+  font-size: 100%;
+}
 body {
   margin: 0;
   background: var(--color-bg);
@@ -47,6 +59,9 @@ body {
   font-size: var(--text-body); /* Unitless line-height is inherited as a multiplier (Week 7, section 8). */
   line-height: 1.55;
 }
+/* Headings: serif, one weight (Instrument Serif has only regular),
+   tight line-height and slightly negative letter-spacing, as in the design.
+   Heading size comes from the tokens, not from the HTML level (do not choose a heading level for its size). */
 
 h1, h2, h3 {
   margin: 0;
@@ -83,6 +98,10 @@ p { margin: 0; }
   width: min(100% - 2 * var(--space-page), var(--content-width));
   margin-inline: auto;
 }
+
+/* ---------------------------------------------------------------------
+   3. ACCESSIBILITY AND TOUCH to be added
+   --------------------------------------------------------------------- */
 
 /* BUTTONS AND LINKS */
 
@@ -125,8 +144,21 @@ p { margin: 0; }
     padding-inline: 1.1rem;
   }
 }
+
+/* HOVER
+   Hover effects only on devices that can really hover.
+   A touch screen has no hover, so nothing is hidden or left "stuck". */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--color-accent-dark); }
+  .btn-secondary:hover { background: var(--color-pill); }
+  .text-link:hover,
+  .contact-link:hover { text-decoration: underline; }
+}
     
-/* HEADER AND NAVIGATION  */
+/* ---------------------------------------------------------------------
+   5. HEADER AND NAVIGATION
+   --------------------------------------------------------------------- */
+
 /* Week 4, section 6: the header is a flex row. The logo sits on the left and
    the menu is pushed to the right by justify-content: space-between. */
 
@@ -148,14 +180,110 @@ p { margin: 0; }
   color: var(--color-ink);
   text-decoration: none;
 }
-.site-nav { 
-  display: flex; 
-  flex-wrap: wrap; 
-  gap: .25rem 1rem; 
-  margin-top: .5rem; 
+/* --- Phone: a "Menu" button (summary) that opens a panel (nav) --- */
+.site-nav {
+  position: relative;              /* the open panel is positioned against this */
 }
 
-/* HERO */
+.site-nav summary {
+  display: grid;                   /* Week 5: place-items centres the icon */
+  place-items: center;
+  min-width: 3.875rem;
+  min-height: 2.75rem;             /* 44px */
+  border-radius: 999px;
+  background: var(--color-pill);
+  cursor: pointer;
+  list-style: none;                /* removes the default triangle ... */
+}
+.site-nav summary::-webkit-details-marker { display: none; }   /* ... in Safari too */
+
+/* The three-line "hamburger" icon drawn with one line + two pseudo-elements,
+   so no image file is needed. */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+.menu-icon { position: relative; }
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+
+/* The panel: absolutely positioned under the button, links stacked in a
+   column (Week 4: flex-direction: column). */
+.site-nav nav {
+  position: absolute;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 14rem;
+  padding: .5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-bg);
+}
+
+.site-nav nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;             /* every menu link is a 44px target (Week 10, section 7) */
+  padding-inline: .75rem;
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.site-nav nav a:hover {text-decoration: underline;}
+
+/* --- Breakpoint 50rem: links are always visible, the button disappears --- */
+@media (min-width: 50rem) {
+  .site-nav summary { display: none; }
+
+  .site-nav nav {
+    position: static;
+    flex-direction: row;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    gap: .25rem;
+  }
+
+  .site-nav nav a {
+    padding-inline: .75rem;
+  }
+}
+
+/* A closed <details> hides everything except its summary. This standard
+   pseudo-element lets the links stay visible on wide screens even when the
+   details is "closed". It is a separate rule on purpose: a browser that does
+   not know ::details-content would otherwise drop the whole rule it is in. */
+@media (min-width: 50rem) {
+  .site-nav::details-content {
+    content-visibility: visible;
+  }
+}
+
+/* Mouse users get compact 34px links as in the design; touch keeps 44px. */
+@media (min-width: 50rem) and (pointer: fine) {
+  .site-nav nav a { min-height: 2.125rem; }
+}
+
+/* ---------------------------------------------------------------------
+   6. HERO
+   --------------------------------------------------------------------- */
 
 .hero {
   padding-block: 3.5rem 4rem;
@@ -227,7 +355,12 @@ img.hero-photo {
   object-fit: cover;
 }
 
-/* ABOUT */
+/* ---------------------------------------------------------------------
+   7. ABOUT
+   --------------------------------------------------------------------- */
+
+/* A full-width coloured band. The text stays inside the .container, so the
+   background goes edge to edge while the content stays aligned. */
 
 .about {
   padding-block: var(--space-section);
@@ -245,7 +378,9 @@ img.hero-photo {
   margin-block-start: .8em;
 }
 
-/* SELECTED WORK */
+/* ---------------------------------------------------------------------
+   8. SELECTED WORK
+   --------------------------------------------------------------------- */
 .work {
   padding-block: 3.5rem var(--space-section);
 }
@@ -361,7 +496,9 @@ img.hero-photo {
   }
 }
 
-/* COMPETENCIES */
+/* ---------------------------------------------------------------------
+   9. COMPETENCIES AND SKILLS
+   --------------------------------------------------------------------- */
 
 .skills {
   padding-block: var(--space-section);
@@ -396,7 +533,10 @@ img.hero-photo {
   }
 }
 
-/* CONTACT */ 
+/* ---------------------------------------------------------------------
+   10. CONTACT
+   --------------------------------------------------------------------- */
+
 .contact {
   /* Side padding is the page margin, so the box is a little wider than the
      75rem content column, as in the design. */
@@ -427,8 +567,9 @@ img.hero-photo {
   font-size: var(--text-body);
 }
 
-
-/* FOOTER */
+/* ---------------------------------------------------------------------
+   11. FOOTER
+   --------------------------------------------------------------------- */
 
 .site-footer {
   /* The contact band above already ends with section padding; this extra
