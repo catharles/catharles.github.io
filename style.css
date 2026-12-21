@@ -448,13 +448,6 @@ img.hero-photo {
   object-fit: cover;
 }
 
-/* Placeholders, one per project. */
-.media--polyrhythm { background: var(--color-ink); }
-.media--almanac    { background: var(--color-ink); }
-.media--vzor       { background: var(--color-ink); }
-.media--rshb       { background: var(--color-ink); }
-.media--airsafe    { background: var(--color-ink); }
-
 .card-meta {
   font-size: var(--text-small);
 }
