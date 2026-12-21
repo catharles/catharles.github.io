@@ -250,6 +250,117 @@ img.hero-photo {
   padding-block: 3.5rem var(--space-section);
 }
 
+/* Heading on the left, "Case Studies" on the right (Week 4: space-between). */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+/* Phone: one column. minmax(0, 1fr) instead of plain 1fr lets the column
+   shrink below the width of long content, which prevents horizontal scroll
+   (Week 5, section 2). */
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card is a flex column. The default align-items: stretch gives every
+   card in a row the same height (a grid item stretches to the row height).
+   Week 4: the button needs align-self: flex-start, otherwise a column flex
+   container would stretch it to the full card width. */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 1.625rem;
+}
+.card .btn {
+  align-self: flex-start;
+}
+
+/* One background colour per card (tokens). */
+.card--sky { background: var(--color-card-sky); }
+.card--lilac { background: var(--color-card-lilac); }
+.card--peach { background: var(--color-card-peach); }
+.card--mint { background: var(--color-card-mint); }
+.card--sand { background: var(--color-card-sand); }
+
+/* Image area. A fixed height of 13.75rem (220px) is the same in every card,
+   so images keep one height while the width follows the card.
+   overflow: hidden clips the image to the rounded corners.                */
+.card-media {
+  height: 13.75rem;
+  margin-block-end: 1.25rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+/* Week 8, section 5: for the final images. object-fit: cover fills the box
+   and crops the overflow instead of stretching the picture. Use
+   loading="lazy" on these <img> tags (they are below the first screen) and
+   always give width and height so the layout does not jump (Week 8, section 8). */
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholders, one per project. */
+.media--polyrhythm { background: var(--color-ink); }
+.media--almanac    { background: var(--color-ink); }
+.media--vzor       { background: var(--color-ink); }
+.media--rshb       { background: var(--color-ink); }
+.media--airsafe    { background: var(--color-ink); }
+
+.card-meta {
+  font-size: var(--text-small);
+}
+
+.card-title {
+  margin-block: .5rem;
+  font-size: var(--text-card-title);
+}
+
+.card-text {
+  margin-block-end: 1.25rem;
+  /* text-wrap: pretty avoids a single short word alone on the last line
+     (same family as text-wrap: balance, Week 7). Progressive enhancement. */
+  text-wrap: pretty;
+}
+
+/* Breakpoint 40rem: two equal columns. 5 cards = 2 + 2 + 1, the last card
+   waits in the left column, as in the design. Grid keeps equal column
+   widths in every row, so there is no "wide last row" problem that a wrapping
+   flex row has (Week 5, section 4). */
+@media (min-width: 40rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Breakpoint 64rem: a six-column grid. Every card spans 2 columns (so 3 per
+   row), the first two span 3 columns (so 2 per row): the 2 + 3 pattern.
+   Placing items by span is described in Week 5, section 3. */
+@media (min-width: 64rem) {
+  .work-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .work-grid > .card {
+    grid-column: span 2;
+  }
+  .work-grid > .card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
 /* COMPETENCIES */
 
 .skills {
@@ -285,82 +396,89 @@ img.hero-photo {
   }
 }
 
-.section-head { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
+/* CONTACT */ 
+.contact {
+  /* Side padding is the page margin, so the box is a little wider than the
+     75rem content column, as in the design. */
+  padding: var(--space-section) var(--space-page);
 }
 
-.work-grid { 
-  display: grid; 
-  grid-template-columns: 1fr; /* Week 5: one column */
-  gap: 1.5rem; 
-}   
-.card { 
-  padding: 1.5rem; 
-  border-radius: 1.5rem; 
-  background: var(--color-surface); 
-}
-.card-media { 
-  height: 13.75rem; 
-  margin-bottom: 1rem; 
-  border-radius: 1.25rem; 
-  background: var(--color-placeholder); 
+/* The rounded box.
+   padding-inline: max(A, (100% − 75rem) / 2) means "at least --space-box, and
+   on wide screens enough so that the text lines up with the 75rem container
+   used by the other sections". A percentage padding is a percentage of the
+   parent's width (Week 6, section 3); max() accepts math (Week 6, section 4). */
+.contact-box {
+  padding: 2.25rem max(var(--space-box), (100% - var(--content-width)) / 2);
+  border-radius: 1.625rem;
+  background: var(--color-band-blue);
 }
 
-.skills-row { margin-bottom: 2rem; }
-.plain-list li { margin-bottom: .5rem; }
-
-.contact { padding: 3rem 1.25rem; }
-.contact-box { 
-  padding: 1.5rem; 
-  border-radius: 1.5rem; 
-  background: var(--color-surface); 
+.contact-box h2 {
+  margin-block-end: .5rem;
 }
 
-.site-footer { padding: 2rem 1.25rem 3rem; }
-.footer-links { 
-  display: flex; 
-  flex-direction: column; gap: .5rem; 
+/* The links are already 44px tall, so no extra gap is needed between them. */
+.contact-box .plain-list {
+  gap: 0;
 }
 
-/* ONE breakpoint (Week 2): 40rem = 640px.
-   Found by widening the window until the single column looked stretched:
-   two cards need about 17rem each. min-width = mobile-first (Week 3): the
-   phone styles above stay untouched, this block only adds to them. */
+.contact-link {
+  font-size: var(--text-body);
+}
+
+
+/* FOOTER */
+
+.site-footer {
+  /* The contact band above already ends with section padding; this extra
+     2.25rem gives the larger gap before the footer seen in the design. */
+  padding-block: 2.25rem 3rem;
+}
+
+/* Week 4: a wrapping flex row. The name block and the links share a line
+   when there is room and stack when there is not. space-between pushes the
+   links to the right. */
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-role {
+  font-size: var(--text-small);
+}
+
+/* Phone: email and "Back to top" stacked, left aligned. */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  font-size: var(--text-small);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;             /* 44px target */
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer-links .pill {
+  padding-inline: 1rem;
+  border-radius: 999px;
+  background: var(--color-pill);
+}
+
+/* Breakpoint 40rem: the two links go in one row. */
 @media (min-width: 40rem) {
-  .site-header { 
-    display: flex; 
-    justify-content: 
-    space-between; align-items: center;    /* Week 4 */
-  }
-  .site-nav { 
-    margin-top: 0; 
-  }
-
-  .hero .container { 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-    gap: 3rem; 
-  }
-
-  .work-grid { 
-    grid-template-columns: repeat(2, 1fr); /* Week 5 */
-  }
-
-  .skills-row { display: grid; 
-    grid-template-columns: 1fr 2fr; 
-    gap: 1rem; 
-  }
-
-  .footer-inner { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-  }
-  .footer-links { 
-    flex-direction: row; 
-    gap: 1.5rem; 
+  .footer-links {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
   }
 }
